@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的會員卡</title>
+
+<!-- PWA -->
+<meta name="theme-color" content="#c09030">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="會員卡">
+<meta name="description" content="個人會員卡管理，集中管理所有店家會員資料">
+<link rel="manifest" href="/manifest.json">
+
+<!-- Apple Touch Icon (PWA 加入主畫面用) -->
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>✦ 我的會員卡</h1>
+  <p>集中管理所有店家會員資料</p>
+</header>
+
+<div class="wrapper">
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num" id="totalCount">0</div>
+      <div class="stat-label">張會員卡</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="goldCount">0</div>
+      <div class="stat-label">金卡</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="silverCount">0</div>
+      <div class="stat-label">銀卡</div>
+    </div>
+  </div>
+  <div class="cards" id="cardList"></div>
+</div>
+
+<button class="fab" onclick="openModal()">
+  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+    <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+  </svg>
+  新增會員卡
+</button>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 id="modalTitle">新增會員卡</h2>
+    <input type="hidden" id="editId">
+    <div class="form-group">
+      <label>店家名稱 *</label>
+      <input type="text" id="storeName" placeholder="例：星巴克、全聯">
+    </div>
+    <div class="form-group">
+      <label>會員級別</label>
+      <select id="level">
+        <option value="一般">一般會員</option>
+        <option value="銅卡">銅卡</option>
+        <option value="銀卡">銀卡</option>
+        <option value="金卡">金卡</option>
+        <option value="鑽石">鑽石</option>
+        <option value="VIP">VIP</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>卡號 / 帳號</label>
+      <input type="text" id="cardNumber" placeholder="例：1234-5678-9012">
+    </div>
+    <div class="form-group">
+      <label>點數 / 餘額</label>
+      <input type="text" id="points" placeholder="例：3,200 點">
+    </div>
+    <div class="form-group">
+      <label>權益摘要</label>
+      <textarea id="benefits" placeholder="例：消費每 100 元累積 1 點，生日當月雙倍積點"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">取消</button>
+      <button class="btn-save" onclick="saveCard()">儲存</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div class="loading-text" id="loadingText">讀取中...</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
